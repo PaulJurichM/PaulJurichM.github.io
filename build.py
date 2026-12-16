@@ -346,8 +346,8 @@ def build_work(grumbler=()):
     page("/work/", "Работа",
          f'<h1>Работа</h1><div class="prose">{md(body)}</div>'
          '<p class="label">ИИ в работе аналитика</p>' + project_list(data.get("ai", []))
-         + (f'<p class="label">{GRUMBLER}</p>' + gr if gr else "")
-         + '<p class="label">Пет-проекты</p>' + project_list(data.get("pet", [])),
+         + '<p class="label">Пет-проекты</p>' + project_list(data.get("pet", []))
+         + (f'<p class="label">{GRUMBLER}</p>' + gr if gr else ""),
          here="/work/", desc=meta.get("description", ""))
 
 
