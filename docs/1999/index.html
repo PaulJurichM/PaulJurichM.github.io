@@ -165,6 +165,51 @@
     h1 { font-size: 28px; }
     .big { font-size: 22px; }
   }
+  /* ===== Меметичная фигня ===== */
+  #junk { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+  #dvd {
+    position: absolute; left: 0; top: 0; padding: 6px 12px;
+    font: italic 900 26px Impact, "Arial Black", sans-serif; letter-spacing: 1px;
+    border: 3px solid currentColor; border-radius: 50% / 40%; color: #ff00ff;
+    background: rgba(0,0,0,.35); white-space: nowrap; will-change: transform;
+  }
+  #dvd small { display: block; font-size: 10px; text-align: center; letter-spacing: 3px; font-style: normal; }
+  .flyer { position: absolute; font-size: 40px; will-change: transform; filter: drop-shadow(2px 2px 0 #000); }
+  .flyer .w { display: inline-block; animation: flap .25s ease-in-out infinite alternate; font-size: 26px; }
+  @keyframes flap { to { transform: scaleY(-1); } }
+  .snow { position: absolute; top: -20px; color: #fff; animation: snow linear forwards; }
+  @keyframes snow { to { transform: translate(var(--dx), 105vh) rotate(360deg); } }
+  .hamsters { text-align: center; font-size: 34px; margin: 6px 0; letter-spacing: 6px; }
+  .hamsters span { display: inline-block; animation: dance .5s ease-in-out infinite alternate; }
+  .hamsters span:nth-child(even) { animation-delay: .25s; }
+  @keyframes dance { from { transform: translateY(0) rotate(-12deg); } to { transform: translateY(-12px) rotate(12deg); } }
+  .spin { display: inline-block; animation: spin 2s linear infinite; }
+  @keyframes spin { to { transform: rotateY(360deg); } }
+  .winpop {
+    position: fixed; z-index: 10001; width: 330px; max-width: 92vw; display: none;
+    background: #c0c0c0; color: #000; border: 3px outset #fff; font: 13px Tahoma, Arial, sans-serif;
+    box-shadow: 6px 6px 0 rgba(0,0,0,.5);
+  }
+  .winpop .title { background: linear-gradient(90deg, #800000, #ff0000); color: #fff; font-weight: bold; padding: 3px 6px; display: flex; justify-content: space-between; }
+  .winpop .title button { background: #c0c0c0; border: 2px outset #fff; font: bold 10px Tahoma; padding: 0 4px; cursor: pointer; }
+  .winpop .body { padding: 12px; text-align: center; }
+  .winpop .prize { font: bold 20px Impact, "Arial Black", sans-serif; color: #ff0000; animation: blink .6s steps(1) infinite; }
+  .winpop .go { margin-top: 8px; background: #00cc00; color: #fff; font: bold 15px Impact, Arial; border: 3px outset #8f8; padding: 4px 16px; cursor: pointer; }
+  #donkey {
+    position: fixed; right: 14px; bottom: 14px; z-index: 10000; display: none;
+    font: 13px Tahoma, Arial, sans-serif; color: #000; max-width: 260px;
+  }
+  #donkey .bubble {
+    background: #ffffcc; border: 1px solid #000; border-radius: 10px; padding: 10px; margin-bottom: 8px;
+    position: relative; box-shadow: 3px 3px 0 rgba(0,0,0,.4);
+  }
+  #donkey .bubble::after { content: ""; position: absolute; right: 30px; bottom: -10px; border: 10px solid transparent; border-top-color: #000; border-bottom: 0; }
+  #donkey .bubble button { margin: 6px 4px 0 0; background: #c0c0c0; border: 2px outset #fff; font: 12px Tahoma; cursor: pointer; }
+  #donkey .face { font-size: 56px; text-align: right; animation: dance .7s ease-in-out infinite alternate; }
+  #junkToggle {
+    position: fixed; left: 8px; bottom: 8px; z-index: 10002;
+    background: #c0c0c0; border: 2px outset #fff; font: bold 11px Tahoma, Arial; padding: 3px 8px; cursor: pointer;
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; }
     .marquee span { padding-left: 0; }
@@ -184,6 +229,10 @@
   </span></div>
 
   <div class="construction"><b>&#9888; ВНИМАНИЕ: СТРАНИЧКА НАХОДИТСЯ В РАЗРАБОТКЕ &#9888;</b></div>
+
+  <div class="hamsters" title="Хомячки танцуют в вашу честь">
+    <span>🐹</span><span>🐹</span><span>🐹</span><span class="spin">🌐</span><span>🐹</span><span>🐹</span><span>🐹</span>
+  </div>
 
   <p class="center"><span class="new blink">★ NEW!!! ★</span> &nbsp;Последнее обновление: 18 декабря 2026 года &nbsp;<span class="new blink">★ NEW!!! ★</span></p>
 
@@ -332,6 +381,29 @@
   <p class="foot" style="font-size:11px">Страница сделана вручную. Никаких конструкторов. Почти.</p>
 </div>
 
+<div id="junk"><div id="dvd">malari.me<small>ULTRA HD 1999</small></div></div>
+
+<div class="winpop" id="prize">
+  <div class="title"><span>!!! ПОЗДРАВЛЯЕМ !!!</span><button data-close>×</button></div>
+  <div class="body">
+    <p>Вы <b>1 000 000-й</b> посетитель этой странички!!!</p>
+    <p class="prize">ВАШ ПРИЗ: КАМЕННЫЙ ОСЛИК</p>
+    <p style="font-size:11px">Самовывоз из Грузии. Ослик тяжёлый.</p>
+    <button class="go" id="claim">ЗАБРАТЬ ПРИЗ!!!</button>
+  </div>
+</div>
+
+<div id="donkey">
+  <div class="bubble">
+    <b>Ослик-помощник</b><br>
+    <span id="donkeyText">Похоже, вы читаете сайт системного аналитика. Нужна помощь с постановкой?</span><br>
+    <button id="donkeyYes">Да</button><button id="donkeyNo">Нет, уйди</button>
+  </div>
+  <div class="face">🫏</div>
+</div>
+
+<button id="junkToggle">Выключить фигню</button>
+
 <div class="toast" id="toast">
   <div class="title">Сообщение веб-страницы</div>
   <div class="body"><span class="ico">&#9888;</span><span id="toastText"></span></div>
@@ -442,6 +514,116 @@
       b.style.height = (playing ? 3 + Math.random() * 23 : 3) + "px";
     });
   }, 110);
+})();
+</script>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var on = !reduce, timers = [], raf = 0;
+  var junk = document.getElementById("junk"), dvd = document.getElementById("dvd");
+  var toggle = document.getElementById("junkToggle");
+  var palette = ["#ff00ff", "#00ffff", "#ffff00", "#00ff00", "#ff6600", "#ff3333", "#6699ff"];
+
+  // 1. Логотип, отскакивающий от краёв (с ликованием при попадании в угол)
+  var x = 40, y = 80, vx = 2.2, vy = 1.7, corners = 0, ci = 0;
+  function bounce() {
+    var w = window.innerWidth - dvd.offsetWidth, h = window.innerHeight - dvd.offsetHeight;
+    x += vx; y += vy;
+    var hx = false, hy = false;
+    if (x <= 0 || x >= w) { vx = -vx; x = Math.max(0, Math.min(x, w)); hx = true; }
+    if (y <= 0 || y >= h) { vy = -vy; y = Math.max(0, Math.min(y, h)); hy = true; }
+    if (hx || hy) { ci = (ci + 1) % palette.length; dvd.style.color = palette[ci]; }
+    if (hx && hy) {
+      corners++;
+      dvd.querySelector("small").textContent = "В УГОЛ!!! x" + corners;
+    }
+    dvd.style.transform = "translate(" + x + "px," + y + "px)";
+    raf = requestAnimationFrame(bounce);
+  }
+
+  // 2. Летающие штуки по диагонали (тосты с крыльями, ослики, дискеты, ламы)
+  var kinds = [
+    '🍞<span class="w">🕊</span>', '🍞<span class="w">🕊</span>', '🫏<span class="w">🕊</span>',
+    '💾', '🦙', '☕', '🛸', '📟', '💿', '🍷', '🥟'
+  ];
+  function fly() {
+    var el = document.createElement("div");
+    el.className = "flyer";
+    el.innerHTML = kinds[Math.floor(Math.random() * kinds.length)];
+    var W = window.innerWidth, H = window.innerHeight;
+    var startX = W * (0.3 + Math.random() * 0.9), startY = -60;
+    var dist = W + H, dur = 7000 + Math.random() * 6000;
+    el.style.left = startX + "px"; el.style.top = startY + "px";
+    junk.appendChild(el);
+    el.animate([
+      { transform: "translate(0,0)" },
+      { transform: "translate(" + (-dist) + "px," + dist + "px)" }
+    ], { duration: dur, easing: "linear" }).onfinish = function () { el.remove(); };
+  }
+
+  // 3. Снег (декабрь же)
+  function snow() {
+    var s = document.createElement("div");
+    s.className = "snow";
+    s.textContent = Math.random() < .5 ? "❄" : "*";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.fontSize = (10 + Math.random() * 14) + "px";
+    s.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+    s.style.animationDuration = (6 + Math.random() * 6) + "s";
+    junk.appendChild(s);
+    setTimeout(function () { s.remove(); }, 13000);
+  }
+
+  function start() {
+    junk.style.display = "block";
+    raf = requestAnimationFrame(bounce);
+    timers.push(setInterval(fly, 2600));
+    timers.push(setInterval(snow, 350));
+    fly();
+    toggle.textContent = "Выключить фигню";
+  }
+  function stop() {
+    cancelAnimationFrame(raf);
+    timers.forEach(clearInterval); timers = [];
+    [].slice.call(junk.querySelectorAll(".flyer,.snow")).forEach(function (e) { e.remove(); });
+    junk.style.display = "none";
+    toggle.textContent = "Включить фигню!!!";
+  }
+  toggle.onclick = function () { on = !on; on ? start() : stop(); };
+  if (on) start(); else stop();
+
+  // 4. «Вы миллионный посетитель!!!» — прыгает по экрану, если не закрыть
+  var prize = document.getElementById("prize"), jumps = 0;
+  function placePrize() {
+    prize.style.left = Math.random() * Math.max(0, window.innerWidth - 340) + "px";
+    prize.style.top = (40 + Math.random() * Math.max(0, window.innerHeight - 300)) + "px";
+  }
+  setTimeout(function () { placePrize(); prize.style.display = "block"; }, 9000);
+  prize.querySelector("[data-close]").onclick = function () {
+    if (jumps < 2) { jumps++; placePrize(); }   // закрыть получается только с третьего раза
+    else prize.style.display = "none";
+  };
+  document.getElementById("claim").onclick = function () {
+    prize.querySelector(".body").innerHTML =
+      "<p class='prize'>ПРИЗ ЗАБРОНИРОВАН!!!</p><p>Ослик ждёт вас у трассы где-то в Грузии. Точный адрес пришлём по факсу.</p>";
+    setTimeout(function () { prize.style.display = "none"; }, 3500);
+  };
+
+  // 5. Ослик-помощник
+  var donkey = document.getElementById("donkey"), dt = document.getElementById("donkeyText");
+  var tips = [
+    "Похоже, вы пишете ТЗ. Хотите, я превращу его в 40 страниц, которые никто не прочитает?",
+    "Совет дня: если требования непонятны, назовите их «гибкими».",
+    "Похоже, вы листаете вниз. Внизу есть WinAmp!!!",
+    "Я тоже каменный, но по выходным оживаю."
+  ], ti = 0;
+  setTimeout(function () { donkey.style.display = "block"; }, 18000);
+  document.getElementById("donkeyYes").onclick = function () { dt.textContent = tips[ti++ % tips.length]; };
+  document.getElementById("donkeyNo").onclick = function () {
+    dt.textContent = "Хорошо, ухожу. Но я вернусь.";
+    setTimeout(function () { donkey.style.display = "none"; }, 1500);
+    setTimeout(function () { dt.textContent = "Я вернулся!!! " + tips[ti++ % tips.length]; donkey.style.display = "block"; }, 60000);
+  };
 })();
 </script>
 </body>
