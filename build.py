@@ -423,8 +423,12 @@ def main():
     if os.path.exists("CNAME"):
         shutil.copy("CNAME", f"{OUT}/CNAME")
     if os.path.isdir("static"):  # файлы в корень сайта как есть (подтверждение Google и т. п.)
-        for f in os.listdir("static"):
-            shutil.copy(os.path.join("static", f), f"{OUT}/{f}")
+        for f in os.listdir("static"):  # папки (например, скрытая /1999/) копируются целиком
+            src_path = os.path.join("static", f)
+            if os.path.isdir(src_path):
+                shutil.copytree(src_path, f"{OUT}/{f}")
+            else:
+                shutil.copy(src_path, f"{OUT}/{f}")
     posts = build_blog()
     build_about(posts)
     build_work(build_grumbler())
