@@ -228,7 +228,7 @@ def build_about(posts):
     head = pic + f'<h1>{NAME}</h1>'
     cards = ('<p class="label">Разделы</p><div class="cards two">'
              '<a class="card" href="/blog/"><b>Блог</b><span>Новости и мысли: о книгах, о том, что получилось и что нет.</span></a>'
-             '<a class="card" href="/creative/"><b>Творчество</b><span>Проза, хронотопы чужих книг, видео и музыка.</span></a>'
+             '<a class="card" href="/creative/"><b>Творчество</b><span>Проза, хронотопы чужих и своих книг, видео и музыка.</span></a>'
              '</div>')
     last = ""
     if posts:
@@ -358,7 +358,7 @@ def build_creative():
     meta, body = read(os.path.join(SRC, "creative.md"))
     cards = ('<div class="cards two">'
              '<a class="card" href="/books/"><b>Литература</b><span>Сборники рассказов и повестей. Читать бесплатно, без регистрации.</span><i>Читать →</i></a>'
-             '<a class="card" href="/creative/hronotopy/"><b>Хронотопы</b><span>Интерактивные атласы чужих книг: кто, где и когда.</span><i>Открыть →</i></a>'
+             '<a class="card" href="/creative/hronotopy/"><b>Хронотопы</b><span>Интерактивные атласы чужих и своих книг: кто, где и когда.</span><i>Открыть →</i></a>'
              '<a class="card" href="/creative/video/"><b>Видео</b><span>Ролики, которые я смонтировал.</span><i>Смотреть →</i></a>'
              '<a class="card" href="/creative/music/"><b>Музыка</b><span>Песни, сделанные в Suno, по альбомам.</span><i>Слушать →</i></a>'
              '</div>')
@@ -368,7 +368,7 @@ def build_creative():
     back = crumbs(("/creative/", "Творчество"))
     hr = load("creative/hronotopy.json", [])
     page("/creative/hronotopy/", "Хронотопы",
-         back + '<h1>Хронотопы</h1><p class="lead">Атласы чужих книг: события на общей шкале времени, '
+         back + '<h1>Хронотопы</h1><p class="lead">Атласы чужих и своих книг: события на общей шкале времени, '
          'с фильтрами по циклам и по степени достоверности. Каждый атлас открывается отдельной страницей.</p>'
          + project_list(hr), here="/creative/", desc="Интерактивные хронотопы книг")
 

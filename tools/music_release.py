@@ -36,6 +36,34 @@ def assets(tag):
     return set(out.split()) if out else None
 
 
+def retag(m):
+    """Переписать исполнителя в уже загруженных mp3 (звук и обложка не меняются).
+    Включается строкой "retag": true в music.json; файлы с верным именем пропускаются."""
+    artist, bad = m["artist"], []
+    for a in m["albums"]:
+        for t in a["tracks"]:
+            if t.get("pending"):
+                continue
+            with tempfile.TemporaryDirectory() as tmp:
+                src, new = os.path.join(tmp, "src.mp3"), os.path.join(tmp, t["file"])
+                probe = lambda f, e: sh("ffprobe", "-v", "error", "-show_entries", e, "-of", "csv=p=0", f, check=False, capture=True).strip()
+                if not fetch(m["base"] + a["tag"] + "/" + t["file"], src):
+                    bad.append(t["file"])
+                    continue
+                if probe(src, "format_tags=artist") == artist:
+                    continue
+                sh("ffmpeg", "-v", "error", "-y", "-i", src, "-map", "0", "-c", "copy", "-id3v2_version", "3",
+                   "-metadata", f"artist={artist}", new, check=False)
+                same = os.path.exists(new) and probe(new, "format_tags=artist") == artist \
+                    and probe(new, "stream=codec_name") == probe(src, "stream=codec_name") \
+                    and abs(float(probe(new, "format=duration")) - float(probe(src, "format=duration"))) < 0.5
+                if not same or not any(sh("gh", "release", "upload", a["tag"], new, "--clobber", check=False) == 0 for _ in range(4)):
+                    bad.append(t["file"])
+                    continue
+                print(f"  исполнитель: {a['tag']}/{t['file']}", flush=True)
+    return bad
+
+
 def main():
     m = json.load(open(MUSIC, encoding="utf-8"))
     artist = m.get("artist", "")
@@ -82,6 +110,8 @@ def main():
                 print(f"  готов {t['file']}")
             for k in range(0, len(ready), 10):
                 sh("gh", "release", "upload", tag, *ready[k:k + 10], "--clobber")
+    if m.get("retag"):
+        failed += retag(m)
     if used:
         # загруженные вручную файлы больше не нужны в репозитории
         sh("git", "rm", "-q", *sorted(used))
