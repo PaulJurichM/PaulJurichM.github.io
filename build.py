@@ -7,12 +7,12 @@
 import html, json, os, re, shutil
 
 SRC, OUT = "src", "docs"
-NAME = "Павел Мальков"
-PEN = "Павел Юрич"
+NAME = "Павел Юрич"          # имя на всём сайте
+WORK_NAME = "Павел Мальков"  # только на страницах /work/: они открываются по прямой ссылке
 MONTHS = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
 
 SITE_URL = "https://malari.me"
-OG_IMAGE = "/media/pavel.jpg"   # картинка превью по умолчанию
+OG_IMAGE = "/books/assets/og.jpg"   # картинка превью по умолчанию
 # Коды подтверждения прав в Яндекс Вебмастере и Google Search Console (только сам код из meta-тега)
 YANDEX_VERIFY = "d1ad0612ff50b272"
 GOOGLE_VERIFY = ""
@@ -20,7 +20,7 @@ GOOGLE_VERIFY = ""
 SITEMAPS = ["/sitemap.xml", "/books/sitemap.xml"]
 URLS = []  # адреса страниц для sitemap.xml
 
-NAV = [("/blog/", "Блог"), ("/work/", "Работа"), ("/creative/", "Творчество")]
+NAV = [("/blog/", "Блог"), ("/creative/", "Творчество")]
 
 
 # ---------- чтение и разметка ----------
@@ -134,8 +134,10 @@ def esc(s):
 
 def page(path, title, content, here="", desc="", extra="", image=""):
     cur = ' aria-current="page"'
-    nav = "".join(f'<a href="{u}"{cur if here == u else ""}>{t}</a>' for u, t in NAV)
-    full = f"{title} — {NAME}" if title else NAME
+    work = path.startswith("/work/")  # раздел живёт отдельно: своё имя, без меню сайта и без поиска
+    name, home = (WORK_NAME, "/work/") if work else (NAME, "/")
+    nav = "" if work else "".join(f'<a href="{u}"{cur if here == u else ""}>{t}</a>' for u, t in NAV)
+    full = f"{title} — {name}" if title else name
     doc = f"""<!doctype html>
 <html lang="ru">
 <head>
@@ -154,14 +156,14 @@ def page(path, title, content, here="", desc="", extra="", image=""):
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/">{NAME}</a>
+  <a class="brand" href="{home}">{name}</a>
   <nav>{nav}<button class="ctl" id="theme" type="button" aria-label="Переключить тему">Тёмная</button></nav>
 </header>
 <main>
 {content}
 </main>
 {extra}
-<footer>© {NAME}, 2026 · проза под именем {PEN} · <a href="https://t.me/MalariNeo">Телеграм</a></footer>
+<footer>© {name}, 2026 · <a href="https://t.me/MalariNeo">Телеграм</a></footer>
 <script src="/assets/site.js"></script>
 <script data-goatcounter="https://malari.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
@@ -176,6 +178,8 @@ def seo(path, title, desc, image):
     """Каноническая ссылка, карточка Open Graph и коды подтверждения (на главной)."""
     if path.endswith("404.html"):
         return '<meta name="robots" content="noindex">\n'
+    if path.startswith("/work/"):  # только по прямой ссылке: нет ни в поиске, ни в sitemap.xml
+        return '<meta name="robots" content="noindex, nofollow">\n'
     url = SITE_URL + path
     URLS.append(url)
     img = image or OG_IMAGE
@@ -221,10 +225,9 @@ def build_about(posts):
     photo, cap = meta.get("photo", ""), meta.get("caption", "")
     pic = (f'<figure class="hero"><img src="{esc(photo)}" alt="{esc(meta.get("alt", NAME))}">'
            + (f'<figcaption>{esc(cap)}</figcaption>' if cap else "") + "</figure>") if photo else ""
-    head = pic + f'<h1>{NAME}</h1><p class="alias">в прозе — {PEN}</p>'
-    cards = ('<p class="label">Разделы</p><div class="cards">'
-             '<a class="card" href="/blog/"><b>Блог</b><span>Новости и мысли: о работе, о книгах, о том, что получилось и что нет.</span></a>'
-             '<a class="card" href="/work/"><b>Работа</b><span>Как я встраиваю ИИ в работу системного аналитика. Проекты и пет-проекты.</span></a>'
+    head = pic + f'<h1>{NAME}</h1>'
+    cards = ('<p class="label">Разделы</p><div class="cards two">'
+             '<a class="card" href="/blog/"><b>Блог</b><span>Новости и мысли: о книгах, о том, что получилось и что нет.</span></a>'
              '<a class="card" href="/creative/"><b>Творчество</b><span>Проза, хронотопы чужих книг, видео и музыка.</span></a>'
              '</div>')
     last = ""
@@ -261,7 +264,7 @@ def build_blog():
     page("/blog/", "Блог",
          '<h1>Блог</h1><p class="lead">Новости и мысли.</p>'
          + (f'<ul class="list">{items}</ul>' if posts else empty("Первые заметки появятся здесь совсем скоро.")),
-         here="/blog/", desc="Блог Павла Малькова")
+         here="/blog/", desc="Блог Павла Юрича")
     return posts
 
 
@@ -377,7 +380,7 @@ def build_creative():
         + (f'<p>{esc(v["about"])}</p>' if v.get("about") else "") + "</figure>" for v in vids)
     page("/creative/video/", "Видео", back + '<h1>Видео</h1><p class="lead">Ролики моего авторства. Все они есть и на моём '
          '<a href="https://www.youtube.com/@PaulJurich">канале на YouTube</a>.</p>'
-         + (vhtml or empty("Ролики скоро появятся.")), here="/creative/", desc="Видео Павла Малькова")
+         + (vhtml or empty("Ролики скоро появятся.")), here="/creative/", desc="Видео Павла Юрича")
 
     mus = load("creative/music.json", {"base": "", "albums": []})
     base = mus.get("base", "")
@@ -403,7 +406,7 @@ def build_creative():
          'Можно слушать прямо здесь или скачать в mp3.</p>'
          + ('<nav class="toc-albums">' + "".join(f'<a href="#{esc(a["tag"])}">{esc(a["title"])}</a>' for a in mus.get("albums", [])) + "</nav>" if ahtml else "")
          + (ahtml or empty("Альбомы скоро появятся.")),
-         here="/creative/", desc="Музыка Павла Малькова", extra=player)
+         here="/creative/", desc="Музыка Павла Юрича", extra=player)
 
 
 def build_404():
