@@ -7,7 +7,7 @@ description: Павел Юрич — хорроры, действие котор
 
 По вечерам я пишу книги, и главных линий сейчас две.
 
-Первая — хорроры. В сборнике [«Тёмный Тбилиси»](https://malari.me/books/temnyy-tbilisi/) страшное происходит в Сабуртало, в Глдани, на Сухом мосту и в воскресной пробке на Кахетинском шоссе. Действие романов уходит дальше от города: в [Чиатуру](https://malari.me/books/chiatura/), [Цхалтубо](https://malari.me/books/kurs-lecheniya-24-dnya/), [Удабно](https://malari.me/books/vse-vidno/) и [Шатили](https://malari.me/books/dolg-gostya/).
+Первая — хорроры. В сборнике [«Тёмный Тбилиси»](https://malari.me/books/temnyy-tbilisi/) страшное происходит в Сабуртало, в Глдани, на Сухом мосту и в воскресной пробке на Кахетинском шоссе. Действие романов уходит дальше от города: в [Чиатуру](https://malari.me/books/chiatura/), [Цхалтубо](https://malari.me/books/kurs-lecheniya-24-dnya/), [Удабно](https://malari.me/books/vse-vidno/), [Шатили](https://malari.me/books/dolg-gostya/) и [Батуми](https://malari.me/books/ne-sezon/).
 
 Вторая — Сен-Клер и его потомки. Бывший виконт пережил Революцию и [служит агентом парижской полиции](https://malari.me/books/byvshiy/). Полтора века спустя его перстень лежит в жестяной шкатулке [в Лос-Аламосе](https://malari.me/books/dedushka/), и звать прапрадеда нельзя.
 
